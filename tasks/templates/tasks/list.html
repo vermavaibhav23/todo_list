@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <title>ToDo</title>
+</head>
+<body>
+  <h1>My ToDo</h1>
+
+  <form method="POST" action="{% url 'add_task' %}">
+    {% csrf_token %}
+    <input name="title" placeholder="New task..." />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    {% for t in tasks %}
+      <li>
+        {% if t.done %}✅{% else %}⬜{% endif %}
+        {{ t.title }}
+
+        <a href="{% url 'toggle_done' t.id %}">toggle</a>
+        <a href="{% url 'delete_task' t.id %}">delete</a>
+      </li>
+    {% empty %}
+      <li>No tasks yet</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
